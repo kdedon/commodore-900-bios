@@ -126,6 +126,7 @@ errmsg:
 	.byte	0x0d, 0x0a
 	.ascii	"RAM ERROR   BANK:CHIP= "
 	.byte	0x00, 0x00
+	.blkb	VPAD
 / memtest -- main test body.  Probe HR VRAM (seg 0x3e); if present
 / set console code NSPOFF=1 and map it, else try the LR board.
 memtest:

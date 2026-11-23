@@ -127,6 +127,7 @@ porttest.o: porttest.c cioports.h
 version.h:
 	echo '#define VERSION "'`cat VERSION`'"' >version.h
 	echo '#define VDATE "'`date +%m/%d/%y`'"' >>version.h
+	echo '#define VPAD '`expr \( \`cat VERSION | wc -c\` + 1 \) % 2` >>version.h
 
 clean:
 	rm -f *.o *.i rom rom.out rom.H rom.L bootfix prom version.h

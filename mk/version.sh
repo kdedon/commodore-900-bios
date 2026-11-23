@@ -1,5 +1,5 @@
 #!/bin/sh
-# mk/version.sh -- write version.h, the banner's version and date, from git.
+# mk/version.sh -- write version.h, the banner's version, date and pad, from git.
 #
 # At a v* tag the version is the tag's: v2.0 -> 2.0.  Anywhere else it is
 # VERSION and the commit, 2.0.d13c4dc, with a + when the tree has changes.
@@ -14,5 +14,7 @@ else
 fi
 git diff --quiet HEAD -- . ':!version.h' || v=$v+
 d=$(git log -1 --format=%cd --date=format:'%-m/%-d/%y')
-new=$(printf '#define VERSION "%s"\n#define VDATE "%s"\n' "$v" "$d")
+# The banner sits before code: pad it to an even length.
+p=$(( (${#v} + ${#d}) % 2 ))
+new=$(printf '#define VERSION "%s"\n#define VDATE "%s"\n#define VPAD %d\n' "$v" "$d" "$p")
 [ -f version.h ] && [ "$(cat version.h)" = "$new" ] || printf '%s\n' "$new" > version.h
